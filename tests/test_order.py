@@ -39,7 +39,7 @@ class TestLowOrderButton:
 
         main_page.click_cookie_button()
         main_page.click_low_order_button()
-        assert Endpoints.ORDER in driver.current_url 
+        assert Endpoints.ORDER in main_page.current_url 
 
 
 class TestLogoSamokat:
@@ -49,7 +49,7 @@ class TestLogoSamokat:
 
         main_page.click_samocat_logo()
 
-        assert Endpoints.MAIN in driver.current_url 
+        assert Endpoints.MAIN in main_page.current_url 
 
 
 class TestLogoYandex:
@@ -58,5 +58,5 @@ class TestLogoYandex:
         main_page = MainPage(driver)
 
         main_page.click_yandex_logo()
-        driver.switch_to.window(driver.window_handles[1])
-        assert Endpoints.DZEN in driver.current_url 
+        main_page.switch_window()
+        assert Endpoints.DZEN in main_page.current_url 

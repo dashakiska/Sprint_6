@@ -37,5 +37,12 @@ class MainPage(BasePage):
     def click_yandex_logo(self):
         self.find_element(MainPageLocators.LOGO_YANDEX).click()    
 
+    @allure.step("Клик на лого Яндекс")
+    def current_url(self):
+        return self.driver.current_url
+    
+    @allure.step("Переход на новую вкладку")
+    def switch_window(self):
+        self.driver.switch_to.window(self.driver.window_handles[-1])
 
 

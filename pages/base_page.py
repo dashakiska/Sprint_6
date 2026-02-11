@@ -15,3 +15,7 @@ class BasePage:
     @allure.step("Скролл страницы")
     def scroll_to_element(self, element):
         self.driver.execute_script("arguments[0].scrollIntoView(true);", element)
+
+    @allure.step("Ожидание кликабельности")
+    def wait_for_clickable(self, locator, timeout=10):
+        return WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator))    

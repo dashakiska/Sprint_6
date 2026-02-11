@@ -30,3 +30,11 @@ class OrderPageLocators:
     def SELECT_METRO_STATION(sel_metro_station):
         return (By.XPATH, f"//div[contains(@class,'select-search__select')]//div[text()='{sel_metro_station}']")
     
+    @staticmethod
+    def rent_period(period):
+        return (By.XPATH, f"//div[text()='{period}']") 
+    
+    @staticmethod
+    def col_scooter(colour):
+        return (By.XPATH, f"//label[contains(text(),'{colour}')]")   
+    
